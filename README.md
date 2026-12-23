@@ -9,28 +9,52 @@ Scenario B — Campus Event Management | Team ID — unassigned
 
 ## Run the demo
 
-Install **JDK 17 or newer**. The project uses only the Java standard library. Run these commands in a terminal, including Windows PowerShell, macOS Terminal or a Linux shell.
+Install **JDK 17 or newer**. Open the project folder in NetBeans and choose **Run Project** (F6), or use one of the terminal options below. The main class is [`campusevents.Main`](src/campusevents/Main.java).
+
+If you need a local copy, clone the repository first.
 
 ```sh
 git clone https://github.com/johnhany11/Campus-Events.git
 cd Campus-Events
+```
+
+### Maven
+
+Run the demo from the folder containing [`pom.xml`](pom.xml).
+
+```sh
+mvn compile exec:java
+```
+
+To run the checks and build a standalone JAR, use the following commands.
+
+```sh
+mvn clean package
+java -jar target/CampusEvents.jar
+```
+
+### NetBeans and Ant
+
+The [NetBeans project](nbproject/project.xml) uses [`build.xml`](build.xml). With Ant 1.10 or newer, run `ant run` for the demo. To run the checks and build the JAR, use `ant clean build`, then `java -jar dist/CampusEvents.jar`.
+
+### JDK only
+
+The application uses only the Java standard library. To compile and run it directly, use these commands from the repository root.
+
+```sh
 javac -encoding UTF-8 -d out -sourcepath src src/campusevents/Main.java test/ProjectChecks.java
 java -cp out campusevents.Main
 ```
 
-If you already have the project, open its root folder and start with the `javac` command. In an IDE, set `src` as the source root and run [`campusevents.Main`](src/campusevents/Main.java).
+### What to expect
 
 The demo takes no input. Some steps deliberately trigger `Error:` messages to show how the system handles invalid requests. Each successful change produces a participant notice and a numbered audit entry. The run ends with a summary of all six events.
 
 ### Run the checks
 
-After compiling, run the [test suite](test/ProjectChecks.java) from the same directory.
+Run `mvn test` or `ant test` to execute [ProjectChecks](test/ProjectChecks.java). If you compiled with `javac`, run `java -cp out ProjectChecks`.
 
-```sh
-java -cp out ProjectChecks
-```
-
-Expected result on Java 21 is **38/38 checks passed**. The checks cover state transitions, waitlist order, attendance, capacity changes, eligibility, cancellation and event validation.
+The expected result is **38/38 checks passed**. The checks cover state transitions, waitlist order, attendance, capacity changes, eligibility, cancellation and event validation.
 
 ## Who gets the next seat?
 

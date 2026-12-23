@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CampusEvents" default="build" basedir=".">
+    <description>Build and run Campus Events.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <target name="build" depends="test,jar" description="Run checks and build the runnable JAR."/>
+
+    <!-- The project uses a standalone test runner instead of JUnit. -->
+    <target name="test" depends="compile-test" description="Run ProjectChecks.">
+        <java classname="ProjectChecks" fork="true" failonerror="true">
+            <classpath path="${run.test.classpath}"/>
+        </java>
+    </target>
+</project>
