@@ -9,52 +9,36 @@ Scenario B — Campus Event Management | Team ID — unassigned
 
 ## Run the demo
 
-Install **JDK 17 or newer**. Open the project folder in NetBeans and choose **Run Project** (F6), or use one of the terminal options below. The main class is [`campusevents.Main`](src/campusevents/Main.java).
+Use **JDK 17 or newer**. [Download the project ZIP](https://github.com/johnhany11/Campus-Events/archive/refs/heads/main.zip) and extract it.
 
-If you need a local copy, clone the repository first.
+**In NetBeans**
 
-```sh
-git clone https://github.com/johnhany11/Campus-Events.git
-cd Campus-Events
-```
+1. Choose **File → Open Project** and select the folder containing `pom.xml`.
+2. Press **F6** to run the project. If prompted, select `campusevents.Main`.
 
-### Maven
-
-Run the demo from the folder containing [`pom.xml`](pom.xml).
+**Or use Maven** from the same folder.
 
 ```sh
 mvn compile exec:java
 ```
 
-To run the checks and build a standalone JAR, use the following commands.
+The demo runs all 16 steps automatically. Some steps intentionally show errors, such as a duplicate registration.
 
-```sh
-mvn clean package
-java -jar target/CampusEvents.jar
-```
+<details>
+<summary>Tests and other ways to run</summary>
 
-### NetBeans and Ant
+- **Tests** — Run `mvn test` or `ant test`. Expect `38/38 checks passed`.
+- **Ant** — Run `ant run`.
+- **Runnable JAR** — Run `mvn clean package`, then `java -jar target/CampusEvents.jar`.
 
-The [NetBeans project](nbproject/project.xml) uses [`build.xml`](build.xml). With Ant 1.10 or newer, run `ant run` for the demo. To run the checks and build the JAR, use `ant clean build`, then `java -jar dist/CampusEvents.jar`.
-
-### JDK only
-
-The application uses only the Java standard library. To compile and run it directly, use these commands from the repository root.
+With only the JDK installed, run these commands from the project folder.
 
 ```sh
 javac -encoding UTF-8 -d out -sourcepath src src/campusevents/Main.java test/ProjectChecks.java
 java -cp out campusevents.Main
 ```
 
-### What to expect
-
-The demo takes no input. Some steps deliberately trigger `Error:` messages to show how the system handles invalid requests. Each successful change produces a participant notice and a numbered audit entry. The run ends with a summary of all six events.
-
-### Run the checks
-
-Run `mvn test` or `ant test` to execute [ProjectChecks](test/ProjectChecks.java). If you compiled with `javac`, run `java -cp out ProjectChecks`.
-
-The expected result is **38/38 checks passed**. The checks cover state transitions, waitlist order, attendance, capacity changes, eligibility, cancellation and event validation.
+</details>
 
 ## Who gets the next seat?
 
