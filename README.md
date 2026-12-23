@@ -89,8 +89,8 @@ Two rules matter when interpreting the output. A waitlisted registration counts 
 | --- | --- | --- |
 | Mina Faleh Aziz | 2301028 | Event management and State |
 | Rahma Yosry Mohamed | 2300976 | Participants, eligibility and priority strategies |
-| John Hany Hanna | 2300282 | Registration logic, attendance and waitlist promotion |
-| Fatma Wael Taher | 2300974 | Observer notifications, audit logging and Facade |
+| John Hany Hanna | 2300282 | Registration logic, attendance, waitlist promotion and Facade |
+| Fatma Wael Taher | 2300974 | Observer notifications and audit logging |
 | Shahinda Gamal | 2301029 | MVC, Command and the console demo |
 
 [Design report (PDF)](docs/CampusEvents_Report.pdf) · [Editable report (Word)](docs/CampusEvents_Report.docx) · [Presentation (PowerPoint)](docs/CampusEvents_Design_Patterns.pptx) · [Integration notes](CHANGES.md)
