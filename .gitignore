@@ -1,0 +1,20 @@
+# Compiled classes and build output
+*.class
+/out/
+/build/
+/dist/
+/target/
+
+# Local IDE settings
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+.classpath
+.project
+.settings/
+
+# Desktop and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
