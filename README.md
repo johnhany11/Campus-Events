@@ -5,40 +5,17 @@ A Java console application for managing campus events, registration, waitlists a
 **CSE336s · Software Design Patterns · Fall 2026**  
 Scenario B — Campus Event Management | Team ID — unassigned
 
-[Run the demo](#run-the-demo) · [Follow the 16 steps](#demo-walkthrough) · [Explore the patterns](#six-design-patterns) · [Open the report](docs/CampusEvents_Report.pdf) · [Download the slides](docs/CampusEvents_Design_Patterns.pptx)
+[Run in NetBeans](#run-in-netbeans) · [Follow the 16 steps](#demo-walkthrough) · [Explore the patterns](#six-design-patterns) · [Open the report](docs/CampusEvents_Report.pdf) · [Download the slides](docs/CampusEvents_Design_Patterns.pptx)
 
-## Run the demo
+## Run in NetBeans
 
-Use **JDK 17 or newer**. [Download the project ZIP](https://github.com/johnhany11/Campus-Events/archive/refs/heads/main.zip) and extract it.
+Use NetBeans with **JDK 17 or newer**.
 
-**In NetBeans**
+1. [Download the ZIP](https://github.com/johnhany11/Campus-Events/archive/refs/heads/main.zip) and extract it.
+2. In NetBeans, choose **File → Open Project**. Select the `Campus-Events-main` folder that contains `src` and `nbproject`, then click **Open Project**.
+3. In the **Projects** panel, right-click the project and choose **Run**. If NetBeans asks for the main class, select `campusevents.Main`.
 
-1. Choose **File → Open Project** and select the folder containing `pom.xml`.
-2. Press **F6** to run the project. If prompted, select `campusevents.Main`.
-
-**Or use Maven** from the same folder.
-
-```sh
-mvn compile exec:java
-```
-
-The demo runs all 16 steps automatically. Some steps intentionally show errors, such as a duplicate registration.
-
-<details>
-<summary>Tests and other ways to run</summary>
-
-- **Tests** — Run `mvn test` or `ant test`. Expect `38/38 checks passed`.
-- **Ant** — Run `ant run`.
-- **Runnable JAR** — Run `mvn clean package`, then `java -jar target/CampusEvents.jar`.
-
-With only the JDK installed, run these commands from the project folder.
-
-```sh
-javac -encoding UTF-8 -d out -sourcepath src src/campusevents/Main.java test/ProjectChecks.java
-java -cp out campusevents.Main
-```
-
-</details>
+The demo runs automatically in the **Output** window.
 
 ## Who gets the next seat?
 
